@@ -1,0 +1,119 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Vehicle Traffic Dashboard</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="style.css">
+    <!-- Lucide Icons -->
+    <script src="https://unpkg.com/lucide@latest"></script>
+</head>
+<body>
+    <div class="dashboard-container">
+        <!-- Header -->
+        <header class="header">
+            <div class="header-left">
+                <div class="css-logo">
+                    <div class="logo-layer top"></div>
+                    <div class="logo-layer middle"></div>
+                    <div class="logo-layer bottom"></div>
+                </div>
+                <div class="status-dot"></div>
+                <h1>Vehicle Traffic Dashboard</h1>
+                <div class="header-metadata">
+                    <span>Camera: D1</span>
+                    <span class="separator">•</span>
+                    <span>18 May 2023</span>
+                    <span class="separator">•</span>
+                    <span>04:30 - 11:00</span>
+                </div>
+            </div>
+            <div class="header-right">
+                <span class="live-badge">
+                    <span class="blink-dot"></span> LIVE DATA
+                </span>
+            </div>
+        </header>
+
+        <!-- Top Stats Row -->
+        <section class="stats-row">
+            <div class="stat-card blue-top">
+                <div class="stat-label">TOTAL ENTRIES</div>
+                <div class="stat-value" id="total-entries">4,948</div>
+                <div class="stat-sub">all vehicle types</div>
+            </div>
+            <div class="stat-card green-top">
+                <div class="stat-label">TOTAL EXITS</div>
+                <div class="stat-value" id="total-exits">5,018</div>
+                <div class="stat-sub">all vehicle types</div>
+            </div>
+            <div class="stat-card amber-top">
+                <div class="stat-label">PEAK SLOT (BIKE)</div>
+                <div class="stat-value" id="peak-slot">197</div>
+                <div class="stat-sub">at 09:31</div>
+            </div>
+            <div class="stat-card purple-top">
+                <div class="stat-label">DOMINANT TYPE</div>
+                <div class="stat-value" id="dominant-type">Bike</div>
+                <div class="stat-sub">by total entry count</div>
+            </div>
+        </section>
+
+        <!-- Summary Row -->
+        <section class="summary-section">
+            <div class="summary-header">
+                <h2>Entry / Exit totals per type</h2>
+                <span class="chart-tag">SUMMARY</span>
+            </div>
+            <div class="summary-grid" id="summary-grid">
+                <!-- Injected by JS -->
+            </div>
+        </section>
+
+        <!-- Charts Row 1 -->
+        <section class="charts-row">
+            <div class="chart-card pie-section">
+                <div class="chart-header">
+                    <h2>Entry share by vehicle type</h2>
+                    <span class="chart-tag">PIE</span>
+                </div>
+                <div class="pie-container">
+                    <canvas id="shareChart"></canvas>
+                </div>
+            </div>
+            <div class="chart-card bar-section">
+                <div class="chart-header">
+                    <h2>Total entry vs exit by vehicle type</h2>
+                    <span class="chart-tag">BAR</span>
+                </div>
+                <div class="bar-container">
+                    <canvas id="compareChart"></canvas>
+                </div>
+            </div>
+        </section>
+
+        <!-- Charts Row 2 (Line) -->
+        <section class="charts-row">
+            <div class="chart-card full-width">
+                <div class="chart-header">
+                    <h2>Bike & Car entry trend over time</h2>
+                    <span class="chart-tag">LINE</span>
+                </div>
+                <div class="line-container">
+                    <canvas id="trendChart"></canvas>
+                </div>
+            </div>
+        </section>
+    </div>
+
+    <!-- Scripts -->
+    <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+    <script src="script.js?v=5"></script>
+    <script>
+        lucide.createIcons();
+    </script>
+</body>
+</html>
